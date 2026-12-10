@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072153-5520-chakraborty-patra-2026-ideal-zero-product-conjecture-4-2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be a finite commutative ring with identity, and let $k\\ge 2$ be an integer. Let $\\mathcal I(R)$ be the set of all ideals of $R$, including the zero ideal and the unit ideal. Choose $k$ ideals independently and uniformly from $\\mathcal I(R)$. The probability that their ideal product is zero is\n\n$$\n\\zeta_k(R)=\n\\frac{\\bigl|\\{(I_1,\\ldots,I_k)\\in\\mathcal I(R)^k\\mid I_1\\cdots I_k=(0)\\}\\bigr|}\n     {|\\mathcal I(R)|^k}.\n$$\n\nHere $\\mathcal I(R)^k$ consists of ordered tuples, and an ideal may occur more than once. Conjecture 4.2 asserts that if $\\zeta_k(R)=1-\\frac{1}{2^k}$, then $R$ is a field.",
+          "title": "Chakraborty–Patra Conjecture 4.2 on ideal zero-product probability",
+          "value": "The conjecture asks whether the probability at a single tuple length identifies fields among finite commutative rings with identity."
+        },
+        "zh": {
+          "statement": "设 $R$ 是有限含幺交换环，$k\\ge 2$ 为整数。 记 $\\mathcal I(R)$ 为 $R$ 的全体理想组成的集合，其中包括零理想和单位理想。从 $\\mathcal I(R)$ 中独立、均匀地选取 $k$ 个理想，其理想乘积为零的概率为\n\n$$\n\\zeta_k(R)=\n\\frac{\\bigl|\\{(I_1,\\ldots,I_k)\\in\\mathcal I(R)^k\\mid I_1\\cdots I_k=(0)\\}\\bigr|}\n     {|\\mathcal I(R)|^k}.\n$$\n\n其中 $\\mathcal I(R)^k$ 由有序 $k$ 元组组成，允许同一个理想重复出现。猜想 4.2 断言，若 $\\zeta_k(R)=1-\\frac{1}{2^k}$，则 $R$ 是域。",
+          "title": "Chakraborty–Patra 关于理想零积概率的猜想 4.2",
+          "value": "该猜想询问，在有限含幺交换环中，只知道某一个元组长度对应的理想零积概率，能否据此判定这个环是域。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sukrit Chakraborty",
+          "Sourav Kanti Patra"
+        ],
+        "locator": "§4.1, Conjecture 4.2, printed p. 9 (PDF p. 9). The probability is defined in §2, Definition 2.1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Chakraborty and Patra prove the probability formula for finite fields in Proposition 4.1 and pose the converse in Conjecture 4.2.",
+        "revision": "afcca5dfab22d62c693b826f872fe7274cabed2f",
+        "sha256": "bb5f87206b606e967460e377342f3a4892764ebbcf9407c802629b7816c5579d"
+      },
+      "state": "preparing",
+      "target_digest": "5dc91e87b70251d9dfcd75522c8038b85873deaecba28cb08c6bc4813ee395b0"
+    }
+  }
 }
