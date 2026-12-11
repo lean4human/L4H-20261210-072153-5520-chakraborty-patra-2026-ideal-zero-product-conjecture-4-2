@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The minimum length k = 2 is included. The source conventions for k = 0 and k = 1 lie outside this quantifier with its bound.",
+      "clause": "finite-ring-and-length",
+      "conclusion": "These hypotheses govern the probability-to-field implication for the same ring at the chosen length.",
+      "definitions": "Mathlib CommRing supplies commutativity and a multiplicative identity. Finite expresses finiteness of the underlying set.",
+      "dependencies": "The domain uses Mathlib CommRing, Finite, and natural number order. The Type carrier agrees with the pinned claim, and each finite carrier admits a finite presentation.",
+      "hypotheses": "The assumption 2 ≤ k is applied to a natural number, which covers exactly the source integers allowed by its lower bound.",
+      "nonvacuity": "The domain contains finite fields and includes k = 2. The field formula in Proposition 4.1 realizes the probability antecedent on these rings.",
+      "quantifiers": "Lean universally quantifies R with ring and finiteness instances and quantifies k before using either antecedent.",
+      "scope_and_credit": "Conjecture 4.2 on p. 9 gives the identity and size hypotheses. Definition 2.1 on p. 3 specifies the same length range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 2, positions remain ordered and diagonal pairs are included. If the zero and unit ideals coincide, they denote one member of the ideal set.",
+      "clause": "ordered-ideal-tuples",
+      "conclusion": "The tuple type is the sample space for the probability used as the antecedent of the field implication.",
+      "definitions": "Ideal R denotes actual ideals of R, including the zero ideal and the whole ring. Functions to Ideal R can take the same value at different indices.",
+      "dependencies": "The sample space uses Mathlib Ideal and the index type Fin. The bound on k is supplied by the target implication.",
+      "hypotheses": "Finiteness of R makes the ideal set finite. Independent uniform selection gives equal weight to each ordered tuple.",
+      "nonvacuity": "The all-zero tuple belongs to the sample space and so does the all-unit tuple, even when those choices agree in the zero ring.",
+      "quantifiers": "Each tuple has one freely chosen ideal at every index of Fin k. The function type gives the full ordered Cartesian power.",
+      "scope_and_credit": "The introduction on p. 2, Definition 2.1 on p. 3 and §2.1 on p. 4 give the ideal set, uniform sampling and tuple order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator stays positive because every ring has a zero ideal. At k = 2 the indexed product is the product of the two chosen ideals.",
+      "clause": "zero-product-proportion",
+      "conclusion": "The rational quotient matches the normalized cardinality of the zero-product event in the displayed equation.",
+      "definitions": "The predicate uses Mathlib ideal multiplication with bottom as the zero ideal. The denominator raises the number of ideals to the tuple length.",
+      "dependencies": "The implementation uses Nat.card, BigOperators, Mathlib multiplication of ideals and exact rational arithmetic.",
+      "hypotheses": "Finite R gives finite ideal and tuple types. Uniform independent sampling gives the denominator stated in Definition 2.1.",
+      "nonvacuity": "The product of the all-zero tuple is zero for the permitted positive lengths, so the event is nonempty.",
+      "quantifiers": "The numerator counts the subtype of all functions from Fin k to Ideal R whose finite ideal product is zero.",
+      "scope_and_credit": "The cardinality ratio comes from the authors’ Definition 2.1 and the ordered sample space explained in §2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality is required already at k = 2. For the one-element ring the probability is one, so the equality antecedent fails.",
+      "clause": "field-implication",
+      "conclusion": "The consequent of the source implication is fieldhood, and Lean writes IsField R in that consequent.",
+      "definitions": "The threshold is rational 1 minus the reciprocal of 2 to the kth power, and IsField R expresses fieldhood of that same ring.",
+      "dependencies": "The implication uses the local definition of the count ratio, rational arithmetic and Mathlib IsField.",
+      "hypotheses": "The target first assumes 2 ≤ k and then assumes exact equality between the ideal-product probability and the finite-field value.",
+      "nonvacuity": "By Proposition 4.1 every finite field meets the probability antecedent at each admissible length.",
+      "quantifiers": "The equality is tested at each fixed k ≥ 2 under universal quantifiers over R and k. There is no simultaneous equality hypothesis over a sequence.",
+      "scope_and_credit": "The paper credits Chakraborty and Patra for the field formula in Proposition 4.1 and its proposed converse in Conjecture 4.2. TrureTuring supplies a separate refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b5d585f875e2a6f092d3281ba3084fff1bf938de63377af5356aeebafd4e884",
+  "repository": "lean4human/L4H-20261210-072153-5520-chakraborty-patra-2026-ideal-zero-product-conjecture-4-2",
+  "reviewer_operation": "site-review-Six6lPGtXvu0sily3vR3jdN7e8bT1GOcWjhJwizWwv0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement includes the finite commutative ring with identity, the integer bound, all ordered ideal tuples with repetition, the count ratio for zero ideal product, and the implication from the exact finite-field probability to fieldhood. The paper introduction and Definition 2.1 fix the ratio, and Conjecture 4.2 fixes the quantifiers and direction. Proposition 4.1 establishes the implication from fieldhood to the formula. Conjecture 4.11 and the problems in §10 have their own scopes.",
+  "source_digest": "bb5f87206b606e967460e377342f3a4892764ebbcf9407c802629b7816c5579d",
+  "target_id": "proposition"
+}

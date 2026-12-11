@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a finite commutative ring with identity, and let $k\\ge 2$ be an integer.",
+      "id": "finite-ring-and-length",
+      "lean_fragment": "  ∀ (R : Type) [CommRing R] [Finite R] (k : ℕ),\n    2 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathcal I(R)^k$ consists of ordered tuples, and an ideal may occur more than once.",
+      "id": "ordered-ideal-tuples",
+      "lean_fragment": "Fin k → Ideal R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\zeta_k(R)=\n\\frac{\\bigl|\\{(I_1,\\ldots,I_k)\\in\\mathcal I(R)^k\\mid I_1\\cdots I_k=(0)\\}\\bigr|}\n     {|\\mathcal I(R)|^k}.\n$$",
+      "id": "zero-product-proportion",
+      "lean_fragment": "  (Nat.card {I : Fin k → Ideal R // (∏ i, I i) = ⊥} : ℚ) /\n    (Nat.card (Ideal R) : ℚ) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 4.2 asserts that if $\\zeta_k(R)=1-\\frac{1}{2^k}$, then $R$ is a field.",
+      "id": "field-implication",
+      "lean_fragment": "chakrabortyPatraIdealZeroProductProbability R k = 1 - (1 : ℚ) / (2 : ℚ) ^ k →\n      IsField R",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-afcca5dfab22d62c693b826f872fe7274cabed2f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes the converse at a single admissible tuple length, with an exact rational ratio of finite cardinalities for the ideal-product event.",
+      "credit": "Sukrit Chakraborty and Sourav Kanti Patra prove the finite-field formula in Proposition 4.1 and propose the converse in Conjecture 4.2. TrureTuring gives the later formal refutation.",
+      "motivation": "A finite field has exactly two ideals, and only the tuple made entirely of unit ideals has nonzero ideal product. One can ask whether the resulting probability characterizes finite fields.",
+      "statement": "Let $R$ be a finite commutative ring with identity, and let $k\\ge 2$ be an integer. Let $\\mathcal I(R)$ be the set of all ideals of $R$, including the zero ideal and the unit ideal. Choose $k$ ideals independently and uniformly from $\\mathcal I(R)$. The probability that their ideal product is zero is\n\n$$\n\\zeta_k(R)=\n\\frac{\\bigl|\\{(I_1,\\ldots,I_k)\\in\\mathcal I(R)^k\\mid I_1\\cdots I_k=(0)\\}\\bigr|}\n     {|\\mathcal I(R)|^k}.\n$$\n\nHere $\\mathcal I(R)^k$ consists of ordered tuples, and an ideal may occur more than once. Conjecture 4.2 asserts that if $\\zeta_k(R)=1-\\frac{1}{2^k}$, then $R$ is a field.",
+      "title": "Chakraborty–Patra Conjecture 4.2 on ideal zero-product probability"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题在单个允许的元组长度上形式化这一逆向蕴含，用有理数中的有限基数之比精确表示理想乘积为零的概率。",
+      "credit": "Sukrit Chakraborty 和 Sourav Kanti Patra 在命题 4.1 证明有限域的概率公式，并在猜想 4.2 提出逆向蕴含。TrureTuring 给出了后续的形式化否证。",
+      "motivation": "有限域恰有两个理想，只有所有分量都是单位理想的元组乘积非零。由此可以问，在一个允许的元组长度上，这一概率值能否刻画有限域。",
+      "statement": "设 $R$ 是有限含幺交换环，$k\\ge 2$ 为整数。 记 $\\mathcal I(R)$ 为 $R$ 的全体理想组成的集合，其中包括零理想和单位理想。从 $\\mathcal I(R)$ 中独立、均匀地选取 $k$ 个理想，其理想乘积为零的概率为\n\n$$\n\\zeta_k(R)=\n\\frac{\\bigl|\\{(I_1,\\ldots,I_k)\\in\\mathcal I(R)^k\\mid I_1\\cdots I_k=(0)\\}\\bigr|}\n     {|\\mathcal I(R)|^k}.\n$$\n\n其中 $\\mathcal I(R)^k$ 由有序 $k$ 元组组成，允许同一个理想重复出现。猜想 4.2 断言，若 $\\zeta_k(R)=1-\\frac{1}{2^k}$，则 $R$ 是域。",
+      "title": "Chakraborty–Patra 关于理想零积概率的猜想 4.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072153-5520-chakraborty-patra-2026-ideal-zero-product-conjecture-4-2",
+  "review_scope": {
+    "boundary_cases": "The target includes k = 2 and excludes the source’s optional k = 0 and k = 1 conventions. The trivial ring gives probability one and fails the equality premise.",
+    "correspondence": {
+      "conclusion": "The ring R whose ideal products are counted is a field, expressed by IsField R.",
+      "correspondence": "Fin k indexes the ordered choices and Nat.card counts the sample event and the ideal set. Their normalized ratio is evaluated in the rationals.",
+      "definitions": "Definition 2.1 in §2, p. 3, and the tuple description in §2.1, p. 4, fix the zero-product ideal probability.",
+      "hypotheses": "A finite commutative ring with identity, an integer k ≥ 2, and equality to 1 − 1/2^k at that length.",
+      "reviewer": "site-review-Six6lPGtXvu0sily3vR3jdN7e8bT1GOcWjhJwizWwv0",
+      "scope": "The target is the universal pointwise implication in Conjecture 4.2. The paper treats the forward implication in Proposition 4.1 and asks a sequence-wide question in Conjecture 4.11.",
+      "source_statement": "Conjecture 4.2 in arXiv:2608.14618v1, §4.1, p. 9, is the implication from the exact field probability to fieldhood."
+    },
+    "dependencies": "The standalone target imports Mathlib for the ring and ideal structures, finite cardinalities and products, rational arithmetic and the field predicate.",
+    "domains": "R is a finite unital commutative ring, k is natural with 2 ≤ k, and each tuple entry ranges over all ideals of R.",
+    "nonvacuity": "The denominator is positive because there is always a zero ideal. Finite fields give instances of the equality premise at every permitted length by Proposition 4.1.",
+    "preparer": "site-publication-afcca5dfab22d62c693b826f872fe7274cabed2f",
+    "reviewer": "site-review-Six6lPGtXvu0sily3vR3jdN7e8bT1GOcWjhJwizWwv0",
+    "source_sha256": "bb5f87206b606e967460e377342f3a4892764ebbcf9407c802629b7816c5579d",
+    "target_digest": "5dc91e87b70251d9dfcd75522c8038b85873deaecba28cb08c6bc4813ee395b0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sukrit Chakraborty",
+      "Sourav Kanti Patra"
+    ],
+    "locator": "§4.1, Conjecture 4.2, printed p. 9 (PDF p. 9). The probability is defined in §2, Definition 2.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Chakraborty and Patra prove the probability formula for finite fields in Proposition 4.1 and pose the converse in Conjecture 4.2.",
+    "revision": "afcca5dfab22d62c693b826f872fe7274cabed2f",
+    "sha256": "bb5f87206b606e967460e377342f3a4892764ebbcf9407c802629b7816c5579d"
+  },
+  "source_digest": "bb5f87206b606e967460e377342f3a4892764ebbcf9407c802629b7816c5579d",
+  "sources": {
+    "README.md": {
+      "sha256": "bb5f87206b606e967460e377342f3a4892764ebbcf9407c802629b7816c5579d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The proportion of ordered ideal tuples with zero product. -/\nnoncomputable def chakrabortyPatraIdealZeroProductProbability\n    (R : Type) [CommRing R] (k : ℕ) : ℚ :=\n  (Nat.card {I : Fin k → Ideal R // (∏ i, I i) = ⊥} : ℚ) /\n    (Nat.card (Ideal R) : ℚ) ^ k\n\n/-- The implication in Chakraborty and Patra's Conjecture 4.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] [Finite R] (k : ℕ),\n    2 ≤ k → chakrabortyPatraIdealZeroProductProbability R k = 1 - (1 : ℚ) / (2 : ℚ) ^ k →\n      IsField R\n",
+    "state": "preparing",
+    "target_digest": "5dc91e87b70251d9dfcd75522c8038b85873deaecba28cb08c6bc4813ee395b0"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想询问，在有限含幺交换环中，只知道某一个元组长度对应的理想零积概率，能否据此判定这个环是域。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes k = 2 and excludes the source’s optional k = 0 and k = 1 conventions. The trivial ring gives probability one and fails the equality premise.",
+        "correspondence": {
+          "conclusion": "The ring R whose ideal products are counted is a field, expressed by IsField R.",
+          "correspondence": "Fin k indexes the ordered choices and Nat.card counts the sample event and the ideal set. Their normalized ratio is evaluated in the rationals.",
+          "definitions": "Definition 2.1 in §2, p. 3, and the tuple description in §2.1, p. 4, fix the zero-product ideal probability.",
+          "hypotheses": "A finite commutative ring with identity, an integer k ≥ 2, and equality to 1 − 1/2^k at that length.",
+          "reviewer": "site-review-Six6lPGtXvu0sily3vR3jdN7e8bT1GOcWjhJwizWwv0",
+          "scope": "The target is the universal pointwise implication in Conjecture 4.2. The paper treats the forward implication in Proposition 4.1 and asks a sequence-wide question in Conjecture 4.11.",
+          "source_statement": "Conjecture 4.2 in arXiv:2608.14618v1, §4.1, p. 9, is the implication from the exact field probability to fieldhood."
+        },
+        "dependencies": "The standalone target imports Mathlib for the ring and ideal structures, finite cardinalities and products, rational arithmetic and the field predicate.",
+        "domains": "R is a finite unital commutative ring, k is natural with 2 ≤ k, and each tuple entry ranges over all ideals of R.",
+        "evidence": {
+          "audit_sha256": "214de4a7448ba1aedf4cecb2f7ce9e30315c065cfba19c4b79ca4c832d6c773f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b5d585f875e2a6f092d3281ba3084fff1bf938de63377af5356aeebafd4e884"
+        },
+        "nonvacuity": "The denominator is positive because there is always a zero ideal. Finite fields give instances of the equality premise at every permitted length by Proposition 4.1.",
+        "preparer": "site-publication-afcca5dfab22d62c693b826f872fe7274cabed2f",
+        "reviewer": "site-review-Six6lPGtXvu0sily3vR3jdN7e8bT1GOcWjhJwizWwv0",
+        "source_sha256": "bb5f87206b606e967460e377342f3a4892764ebbcf9407c802629b7816c5579d",
+        "target_digest": "5dc91e87b70251d9dfcd75522c8038b85873deaecba28cb08c6bc4813ee395b0"
+      },
       "source": {
         "authors": [
           "Sukrit Chakraborty",
@@ -35,7 +59,7 @@
         "revision": "afcca5dfab22d62c693b826f872fe7274cabed2f",
         "sha256": "bb5f87206b606e967460e377342f3a4892764ebbcf9407c802629b7816c5579d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5dc91e87b70251d9dfcd75522c8038b85873deaecba28cb08c6bc4813ee395b0"
     }
   }
